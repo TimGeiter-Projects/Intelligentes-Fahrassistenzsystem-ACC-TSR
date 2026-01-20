@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="{{ config.static.url }}css/xterm.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Roboto%20Mono"
+    />
+    <script src="{{ config.static.url }}js/textual.js"></script>
+    <style>
+      body {
+        background: #0c181f;
+      }
+
+      .dialog-container {
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        box-shadow: var(--shadow-elevation-high);
+      }
+      .shade {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #0c181f;
+        background-image: url("{{ config.static.url }}images/background.png");
+      }
+      .intro {
+        width: 640px;
+        height: 240px;
+        font-size: 16px;
+        z-index: 20;
+        font-family: "Roboto Mono", menlo, monospace;
+        text-align: center;
+        opacity: 1;
+        color: rgba(255, 255, 255, 0.95);
+        background-color: #12232d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 32px;
+      }
+
+      body.-first-byte .intro-dialog,
+      body.-first-byte .intro-dialog .shade {
+        opacity: 0;
+        transition: opacity 0.3s ease-out;
+        display: none;
+      }
+
+      .intro svg {
+        padding-right: 16px;
+      }
+
+      body Button {
+        padding: 16px 32px;
+        background-color: #5e0ba7;
+        color: rgba(255, 255, 255, 0.95);
+        border: none;
+        font-family: "Roboto Mono", menlo, monospace;
+        margin: 16px;
+        display: block;
+      }
+
+      Button:hover {
+        background: #ac5af4;
+        cursor: pointer;
+      }
+
+      .closed-dialog {
+        opacity: 0;
+        display: none;
+      }
+
+      body.-closed .closed-dialog {
+        opacity: 1;
+        display: flex;
+      }
+
+      #start {
+        display: none;
+      }
+
+      #start.-delay {
+        display: flex;
+      }
+
+      #statusbar {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 64px;
+        background: #12232d;
+        color: rgba(255, 255, 255, 0.8);
+        font-family: "Roboto Mono", menlo, monospace;
+        font-size: 12px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        flex-flow: flex-start;
+        align-items: center;
+        padding-left: 8px;
+        z-index: 100;
+      }
+
+      #statusbar button {
+        display: inline;
+        text-align: center;
+        line-height: 0px;
+        height: 20px;
+      }
+
+
+      body .display-pane {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        transition: opacity 0.3s ease-out;
+      }
+
+    </style>
+    <script>
+      function getStartUrl() {
+        const url = new URL(window.location.href);
+        const params = new URLSearchParams(url.search);
+        params.delete("delay");
+        return url.pathname + "?" + params.toString();
+      }
+      async function refresh() {
+        const ping_url = document.body.dataset.pingurl;
+        if (ping_url) {
+          await fetch(ping_url, {
+            method: "GET",
+            mode: "no-cors",
+          });
+        }
+        window.location.href = getStartUrl();
+      }
+
+      function statusbar_toggle(caller, paneid) {
+
+        // Split the button text to get the current state
+        let is_visible = caller.textContent.startsWith('Hide');
+
+        // Toggle the pane visibility
+        const pane = document.getElementById(paneid);
+        pane.style.opacity = is_visible ? 0 : 1; 
+
+        // Update the button text
+        let text = caller.textContent.split(' ')[1];
+        caller.textContent = (is_visible ? 'Show ' : 'Hide ') + text;
+
+      }
+
+      function connect_app() {
+
+        // fetch server URL
+        const connect_url = document.getElementById('connect-url').value;
+        
+        // Call /stream/list endpoint to get stream URLs
+        const stream_url = connect_url + '/streams/list';
+        
+        // AJAX request from stream_url
+        fetch(stream_url).then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json(); // or .json()/.text() depending on response type
+          })
+        .then(data => {
+
+          // Clear stream list
+          document.getElementById('stream-list').innerHTML = '';
+
+          // Populate stream list
+          for (const [name, url] of Object.entries(data)) {
+            const btn = document.createElement('button');
+            btn.textContent = "View: " + name;
+            btn.onclick = function() {
+              document.getElementById('bg-stream').src = "{{ connect_url }}/streams" + url;
+            };
+            document.getElementById('stream-list').appendChild(btn);
+          }
+
+          })
+        .catch(error => {
+          console.error('Connect error:', error);
+        });
+
+        document.getElementById('bg-stream').src = stream_url;
+      }
+
+    </script>
+  </head>
+  <body data-pingurl="{{ ping_url }}">
+
+    <div class="shade"></div>
+
+    <div class="dialog-container intro-dialog">
+      <div class="intro">
+        <svg
+          width="32px"
+          viewBox="0 0 2933 2261"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M2927.81 0H1677.1L1312.35 205.173H306.689L0.359375 434.921L204.029 893.177H735.972L644.784 2261H1060.36L1441.72 1974.97L2073.92 688.003H2334.4L2717.9 472.286L2927.81 0ZM1245.82 410.347L1276.32 277.656H330.85L153.929 410.347H1245.82ZM1229.16 482.83H100.972L251.134 820.694H813.449L722.26 2188.52H837.043L1229.16 482.83ZM1350.7 277.656L911.417 2188.52H1023.87L1662.19 615.52H2301.36L2451.52 277.656H1350.7ZM1460.19 205.173H2497.79L2733.69 72.4829H1696.09L1460.19 205.173Z"
+            fill="#ffffff"
+          />
+        </svg>
+
+        <div>{{ application.name or 'Textual Application' }}</div>
+        <button type="button" onClick="refresh()" id="start">Start</button>
+      </div>
+    </div>
+
+    <div class="dialog-container closed-dialog">
+      <div class="shade"></div>
+      <div class="intro">
+        <div class="message">Session ended.</div>
+        <button type="button" onClick="refresh()">Restart</button>
+      </div>
+    </div>
+
+    <div id="container" style="height: 100vh; width: 100vw;">
+
+      <div id="viewstream" class="display-pane">
+        <img
+        id="bg-stream"
+        src="http://localhost:5000/streams"
+        style="
+          position: absolute;
+          top: 0; bottom:0; left: 0; right:0;
+          margin: auto;
+          ">
+      </div>
+
+      <div
+        id="terminal"
+        class="textual-terminal display-pane"
+        data-session-websocket-url="{{ app_websocket_url }}"
+        data-font-size="{{ font_size }}"
+      ></div>
+
+    </div>
+
+    <div id="statusbar">
+      <span id="connect-app" style="width:600px">
+        <button id="viewstream-btn" onclick="connect_app()">Connect</button>
+        <input type="text" id="connect-url" value="{{ connect_url }}" style="padding: 5px; width:70%;">
+      </span>
+      <button id="toggleapp-btn" onclick="statusbar_toggle(this, 'terminal')">Show App</button>
+      <button id="togglestream-btn" onclick="statusbar_toggle(this, 'viewstream')">Show Stream</button>
+      <span   id="stream-list"></span>
+    </div>
+        
+  </body>
+</html>

@@ -1,0 +1,117 @@
+SILAB Workspace
+{
+	MainWindowX = 585;
+	MainWindowY = 334;
+	MainWindowW = 1305;
+	MainWindowH = 669;
+	TreeHeightPerc = 60;
+	LocalConfigFile = "strecke.cfg";
+	ComputerPool = "Simulator";
+	DPUPool = "a-Safety-KI-basierter-Systeme";
+    Group = 0;
+    TreeviewGroup = 1;
+    ShowTilde = 1;
+	DSPSwitch MAIN.Automation.Activate
+	{
+		MIDICommand = 0;
+		MIDIChannel = 0;
+		MIDIDataByte1 = 0;
+		MIDImin = 0;
+		MIDImax = 1;
+		Titel = "MAIN.Automation.Activate";
+		XMIN = 800;
+		YMIN = 640;
+		X = 1300;
+		Y = 40;
+		WIDTH = 160;
+		HEIGHT = 80;
+		HIDE = 0;
+		ColorBg = 16777215;
+		ColorRahmen = 15790320;
+		ColorRahmenHighlight = 255;
+		ColorSchrift = 0;
+		ColorMark = 0;
+		ColorDeakt = 7171437;
+		HighlightMin = 1.79769e+308;
+		HighlightMax = 1.79769e+308;
+		VAR = MAIN.Automation.Activate;
+		Type = 0;
+		ONValue = 1.000000;
+		OFFValue = 0.000000;
+	};
+	DSPText MAIN.~CarRealtime.v_kmh
+	{
+		MIDICommand = 0;
+		MIDIChannel = 0;
+		MIDIDataByte1 = 0;
+		MIDImin = 0;
+		MIDImax = 1;
+		Titel = "MAIN.~CarRealtime.v_kmh";
+		XMIN = 180;
+		YMIN = 540;
+		X = 1280;
+		Y = 140;
+		WIDTH = 180;
+		HEIGHT = 80;
+		HIDE = 0;
+		ColorBg = 16777215;
+		ColorRahmen = 15790320;
+		ColorRahmenHighlight = 255;
+		ColorSchrift = 0;
+		ColorMark = 0;
+		ColorDeakt = 7171437;
+		HighlightMin = 1.79769e+308;
+		HighlightMax = 1.79769e+308;
+		VAR = MAIN.~CarRealtime.v_kmh;
+	};
+	DSPText MAIN.MyTCPSocket.desiredV
+	{
+		MIDICommand = 0;
+		MIDIChannel = 0;
+		MIDIDataByte1 = 0;
+		MIDImin = 0;
+		MIDImax = 1;
+		Titel = "MAIN.MyTCPSocket.desiredV";
+		XMIN = 180;
+		YMIN = 500;
+		X = 1480;
+		Y = 40;
+		WIDTH = 300;
+		HEIGHT = 80;
+		HIDE = 0;
+		ColorBg = 16777215;
+		ColorRahmen = 15790320;
+		ColorRahmenHighlight = 255;
+		ColorSchrift = 0;
+		ColorMark = 0;
+		ColorDeakt = 7171437;
+		HighlightMin = 1.79769e+308;
+		HighlightMax = 1.79769e+308;
+		VAR = MAIN.MyTCPSocket.desiredV;
+	};
+	DSPText MAIN.MyTCPSocket.currentV
+	{
+		MIDICommand = 0;
+		MIDIChannel = 0;
+		MIDIDataByte1 = 0;
+		MIDImin = 0;
+		MIDImax = 1;
+		Titel = "MAIN.MyTCPSocket.currentV";
+		XMIN = 180;
+		YMIN = 320;
+		X = 1480;
+		Y = 140;
+		WIDTH = 300;
+		HEIGHT = 80;
+		HIDE = 0;
+		ColorBg = 16777215;
+		ColorRahmen = 15790320;
+		ColorRahmenHighlight = 255;
+		ColorSchrift = 0;
+		ColorMark = 0;
+		ColorDeakt = 7171437;
+		HighlightMin = 1.79769e+308;
+		HighlightMax = 1.79769e+308;
+		VAR = MAIN.MyTCPSocket.currentV;
+	};
+};

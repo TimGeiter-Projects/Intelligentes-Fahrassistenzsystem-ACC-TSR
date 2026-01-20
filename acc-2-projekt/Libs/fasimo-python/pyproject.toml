@@ -1,0 +1,54 @@
+[project]
+name = "fasimo-python"
+version = "0.2.0"
+description = "A Python package to interact with the dynamic driving simulator FaSiMo of the University of Applied Sciences Trier."
+
+authors = [
+    { name = "Eileen Neumann", email = "eileen.neumann@hochschule-trier.de" },
+    { name = "Marvin Schneider", email = "marv.schneider@hochschule-trier.de" }
+]
+
+readme = "README.md"
+license = "MIT"
+
+requires-python = ">= 3.10"
+dependencies = [
+    "tensorflow[and-cuda]==2.14.0",
+
+    "yolov5==7.0.14",
+
+    "numpy==1.23.5",
+    "opencv-python==4.8.0.76",
+    "opencv-contrib-python==4.8.0.76",
+    "pandas==2.3.3",
+    "scikit-learn==1.6.1",
+    "imgaug==0.4.0",
+    "pillow==11.3.0",
+
+    "matplotlib==3.9.4",
+    "plotly==6.3.1",
+    "seaborn==0.13.2",
+
+    "werkzeug>=3.0.0",
+    "flask==3.0.3",
+
+    "rich==14.2.0",
+    "textual==6.6.0",
+
+    "mss==10.1.0",
+    "tqdm"
+]
+
+
+[project.urls]
+Repository = "https://gitlab.rlp.net/arbeitsgruppe-j-schneider/fasimo/fasimo-python"
+
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pyright]
+reportMissingTypeStubs = false

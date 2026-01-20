@@ -1,0 +1,14 @@
+2026-01-05 22:21:37,913 matplotlib.pyplot DEBUG Loaded backend Agg version v2.2.
+2026-01-05 22:21:38,759 tensorflow DEBUG Falling back to TensorFlow client; we recommended you install the Cloud TPU client directly with pip install cloud-tpu-client.
+2026-01-05 22:21:38,974 h5py._conv DEBUG Creating converter from 7 to 5
+2026-01-05 22:21:38,974 h5py._conv DEBUG Creating converter from 5 to 7
+2026-01-05 22:21:38,975 h5py._conv DEBUG Creating converter from 7 to 5
+2026-01-05 22:21:38,975 h5py._conv DEBUG Creating converter from 5 to 7
+2026-01-05 22:21:39,511 asyncio DEBUG Using selector: EpollSelector
+2026-01-05 22:21:39,669 h5py._conv DEBUG Creating converter from 3 to 5
+2026-01-05 22:21:41,615 werkzeug INFO 10.249.135.84 - - [05/Jan/2026 22:21:41] "GET /streams/list HTTP/1.1" 200 -
+2026-01-05 22:21:41,621 werkzeug INFO 10.249.135.84 - - [05/Jan/2026 22:21:41] "GET /streams/list HTTP/1.1" 200 -
+2026-01-05 22:21:43,739 werkzeug INFO 10.249.135.84 - - [05/Jan/2026 22:21:43] "GET /streams/view/diagnostic HTTP/1.1" 200 -
+2026-01-05 22:22:02,033 werkzeug INFO 10.249.135.84 - - [05/Jan/2026 22:22:02] "GET /streams/view/dashboard HTTP/1.1" 200 -
+2026-01-05 22:25:48,375 werkzeug INFO 10.249.135.84 - - [05/Jan/2026 22:25:48] "GET /streams/view/diagnostic HTTP/1.1" 200 -
+2026-01-05 22:25:52,901 werkzeug INFO 10.249.135.84 - - [05/Jan/2026 22:25:52] "GET /streams/view/dashboard HTTP/1.1" 200 -

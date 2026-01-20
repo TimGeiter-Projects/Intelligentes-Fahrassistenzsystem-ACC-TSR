@@ -1,0 +1,44 @@
+ClassId,SignName,General
+0,Speed limit (20km/h),prohibitory
+1,Speed limit (30km/h),prohibitory
+2,Speed limit (50km/h),prohibitory
+3,Speed limit (60km/h),prohibitory
+4,Speed limit (70km/h),prohibitory
+5,Speed limit (80km/h),prohibitory
+6,End of speed limit (80km/h),prohibitory
+7,Speed limit (100km/h),prohibitory
+8,Speed limit (120km/h),prohibitory
+9,No passing,prohibitory
+10,No passing for vehicles over 3.5 metric tons,prohibitory
+11,Right-of-way at the next intersection,priority
+12,Priority road,priority
+13,Yield,prohibitory
+14,Stop,prohibitory,prohibitory
+15,No vehicles,prohibitory
+16,Vehicles over 3.5 metric tons prohibited,prohibitory
+17,No entry,prohibitory
+18,General caution,danger
+19,Dangerous curve to the left,danger
+20,Dangerous curve to the right,danger
+21,Double curve,danger
+22,Bumpy road,danger
+23,Slippery road,danger
+24,Road narrows on the right,danger
+25,Road work,danger
+26,Traffic signals,danger
+27,Pedestrians,danger
+28,Children crossing,danger
+29,Bicycles crossing,danger
+30,Beware of ice/snow,danger
+31,Wild animals crossing,danger
+32,End of all speed and passing limits,prohibitory
+33,Turn right ahead,mandatory
+34,Turn left ahead,mandatory
+35,Ahead only,mandatory
+36,Go straight or right,mandatory
+37,Go straight or left,mandatory
+38,Keep right,mandatory
+39,Keep left,mandatory
+40,Roundabout mandatory,mandatory
+41,End of no passing,prohibitory
+42,End of no passing by vehicles over 3.5 metric tons,prohibitory

@@ -1,0 +1,17 @@
+general:
+  device: cuda
+model:
+  onnx_path: "alexnet.onnx"
+data:
+  dataset: Customized("tsr_data.py", "load_tsr_data")
+  num_outputs: 43
+  start: 0
+  end: 10
+specification:
+  norm: .inf
+  epsilon: 0.00392
+solver:
+  batch_size: 1
+  bound_prop_method: alpha-crown
+bab:
+  timeout: 60

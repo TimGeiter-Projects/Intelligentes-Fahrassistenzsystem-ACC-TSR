@@ -1,0 +1,7 @@
+*.pyc
+.ipynb_checkpoints/
+.vscode
+*.cache
+venv/
+venv
+*.egg-info
