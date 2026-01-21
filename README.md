@@ -1,9 +1,11 @@
+Dies ist ein Uniprojekt, welches in einer Gruppenarbeit durchgeführt wurde. Ziel ist es einen intelligenten Fahrassistenzsystem zu entwickeln, welcher Geschwindigkeitsschilder erkennt, klassifiziert und die Geschwindigkeit regelt. Die Entwicklung des Projektes ist nach der ISO 21448 erfolgt. Im folgenden ist der Abblaufplan des Moduls angegeben, um ein ungefähres Gefühl für das Projekt zu bekommen.
+
+
 # KI-CPS-Safety Repository
 Dies ist das unterstützende Repository für die Vorlesung "Safety KI basierter Cyberphysikalischer Systeme". Hier finden sie die für die Durchführung der Übung notwendigen Notebooks, sowie die FaSiMo-Python Library. Diese stellt ihnen Python-Funktionen zum Umgang mit dem Fahrsimulator bereit.
 
 ## Abhängigkeiten
-Die für die Erfolgreiche Verwendung des Codes in diesem Repository benötigten Abhängigkeiten finden sie in der ```requirements.txt``` Datei. Diese können sie mit Hilfe von pip wie folgt installieren:  
-```python3 -m pip install -r requirements.txt```  
+Die für die Erfolgreiche Verwendung des Codes in diesem Repository benötigten Abhängigkeiten finden sie in der ```requirements.txt``` Datei. 
 Es bietet sich für die Entwicklung eine virtuelle Umgebung anzulegen.
 Eine Graphikkarte kann verwendet werden um die Ausführung und Training der Netzwerke zu beschleunigen. Dies geht momentan leider nur mit NVIDIA Graphikkarten. Um dieses Feature zu nutzen müssen sie das NVIDIA-CUDA-Toolkit installieren.
 
@@ -19,7 +21,7 @@ Insgesamt 13 Übungstermine
 05.01.2026 Meilenstein 6 – Testergebnisse  
 05.01.2026 Meilenstein 7 – Abgabe Demonstrator  
 12.01.2026 Meilenstein 8 – Demonstation am FaSiMo   
-19.01.2024 Meilenstein 9 - Präsentation    
+   
 
 ### 1. Einrichten  
 Ziel dieses Meilensteins soll es sein, die für die Durchführung der Übung notwendige Entwicklungsumgebung einzurichten und zu testen. Dazu soll dieses Git-Repository geklont und die Notebooks ```Demo_TSR``` und ```Demo_YOLO``` erfolgreich ausgeführt werden.
@@ -53,5 +55,3 @@ Bis zu diesem Datum haben sie Zeit, an ihrem System zu arbeiten. Danach geben si
 ### 8. Demonstration am FaSiMo  
 An diesem Termin bekommen sie die Chance ihr System am FaSiMo vorzustellen und zu testen.  
 
-### 9. Präsentation
-In einer Präsentation von ca. 20 Minuten sollen sie ihre Arbeitsergebnisse vorstellen. Gehen Sie dabei auch auf Probleme und gefundene Fehler im System ein.
